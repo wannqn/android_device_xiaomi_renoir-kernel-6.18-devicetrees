@@ -103,7 +103,7 @@
 	qcom,rproc-handle = <&adsp_pas>;
 };
 
-/* Non-fatal IOMMU faults on qcedev context banks (matches redwood-crypto.dtsi) */
+/* Non-fatal IOMMU faults on qcedev context banks */
 &qcom_cedev {
 	qcom_cedev_ns_cb {
 		qcom,iommu-faults = "non-fatal";

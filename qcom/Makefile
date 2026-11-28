@@ -378,7 +378,7 @@ NOAPQ_YUPIK_BOARDS += \
 		yupik-idps-amoled-overlay.dtbo \
 		yupik-atp-overlay.dtbo \
 		yupik-idp-hsp-overlay.dtbo \
-		redwood-overlay.dtbo
+		renoir-overlay.dtbo
 
 lahaina-dtb-$(CONFIG_ARCH_YUPIK) += \
 	$(call add-overlays, $(NOAPQ_YUPIK_BOARDS),$(YUPIK_BASE_DTB)) \
