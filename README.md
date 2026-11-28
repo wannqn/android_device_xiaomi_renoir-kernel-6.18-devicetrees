@@ -1,134 +1,63 @@
-# redwood devicetrees for Linux 6.18
+# Devicetrees for Xiaomi Mi 11 Lite 5G (`renoir`, SM7350) on Linux 6.18
 
-The devicetrees for the **Redmi Note 12 Pro 5G / POCO X5 Pro 5G** (`redwood`,
-SM7325 "yupik") on Linux 6.18. This repo also tracks the status of the 6.18 port.
+Devicetrees for the **Xiaomi Mi 11 Lite 5G** (`renoir`, Snapdragon 780G /
+SM7350 `shima`) on Linux 6.18.
 
-- `qcom/yupik.dts` builds the SoC base dtb (`yupik.dtb`).
-- `qcom/redwood-overlay.dtso` builds redwood's board overlay (`dtbo.img`).
+- `qcom/shima.dts` builds the SM7350 SoC base DTB (`shima.dtb`).
+- `qcom/renoir-overlay.dtso` builds the `renoir` 6.18 board overlay (`renoir-overlay.dtbo` / `dtbo-618.img`).
 
-The `redwood-*.dtsi` files describe the board hardware: audio, camera, touch,
-fingerprint, haptics, IR, NFC, Wi-Fi, Bluetooth, IPA, video, FastRPC, crypto,
-thermal and the two M20 panel variants (dynamic refresh at 120, 110, 100, 90 and
-60 Hz).
+The `shima-*.dtsi` and `renoir-*.dtsi` files describe the SoC and board
+hardware: clocks, regulators, PMIC/PM8008, SMMU, audio (`tfa98xx`, WCD/Bolero),
+camera sensors, K9 AMOLED panels (`36_02_0a` / `42_02_0b`), FocalTech touch,
+FPC1020 fingerprint, IR, NFC, QCA6490 Wi-Fi/BT (PCIe + UART/SLIMbus), IPA,
+CVP/video, thermal zones, and `qti_battery_charger`.
 
 ## Repositories
 
 | Repository | Contents |
 |---|---|
-| [redwood-6.18-kernel](https://github.com/suvojeet-sengupta/redwood-6.18-kernel) | The kernel: ACK `android17-6.18` + `-lts` (6.18.39) with Qualcomm's lahaina/yupik platform |
-| [redwood-6.18-modules](https://github.com/suvojeet-sengupta/redwood-6.18-modules) | Vendor and redwood modules, build and bring-up scripts |
-| **redwood-6.18-devicetrees** (this one) | dtb, dtbo and the status below |
-| [device_xiaomi_redwood-kernel-6.18](https://github.com/suvojeet-sengupta/device_xiaomi_redwood-kernel-6.18) | Ready-made Image, modules, dtb and dtbo for ROM builds |
-| [device_xiaomi_redwood](https://github.com/suvojeet-sengupta/device_xiaomi_redwood/tree/seventeen) | Android device tree, PixelOS 17 (`seventeen`, manifest in `seventeen-setup`) |
-| [device_xiaomi_redwood_clo](https://github.com/suvojeet-sengupta/device_xiaomi_redwood_clo/tree/6.18) | Android device tree, AOSPA (`6.18`, manifest in `6.18-setup`) |
+| [android_device_xiaomi_renoir-kernel-6.18](https://github.com/wannqn/android_device_xiaomi_renoir-kernel-6.18) | Core Linux 6.18 kernel and SM7350 in-tree drivers |
+| [android_device_xiaomi_renoir-kernel-6.18-modules](https://github.com/wannqn/android_device_xiaomi_renoir-kernel-6.18-modules) | Vendor and out-of-tree modules |
+| **android_device_xiaomi_renoir-kernel-6.18-devicetrees** (this one) | `shima.dtb`, `renoir-overlay.dtbo`, and port status |
 
 ## Building
 
-The dtb and dtbo are preprocessed with Clang and compiled with the kernel's
-`dtc`, so build the kernel first. Then run:
+Preprocess with Clang and compile using the kernel's `dtc` (after building
+`scripts_dtc` in the kernel tree):
 
-```sh
-export R=~/r618    # holds redwood-6.18-kernel, out/ and this repository
-bash $R/redwood-6.18-modules/bringup/build-dt.sh
-python3 mkdtboimg.py create dtbo.img $R/out-dt/redwood-overlay.dtbo
-```
-
-The output is `$R/out-dt/yupik.dtb` and `redwood-overlay.dtbo`.
-`mkdtboimg.py` is AOSP's, from `system/libufdt/utils/src`.
+- Base DTB: `qcom/shima.dts` -> `shima.dtb`
+- Board overlay: `qcom/renoir-overlay.dtso` -> `renoir-overlay.dtbo` -> packed into `dtbo-618.img` via `mkdtboimg.py`
 
 ## Status
 
-Last updated 2026-11-15, on 6.18.39 with PixelOS 17 as the daily system and
-KernelSU root.
+Legend: ✅ works · 🟡 partly working / needs longer testing · ⛔ disabled
 
-Legend: ✅ works · 🟡 partly working or not proven end to end · ⛔ broken or kept off · ⬜ not started
-
-### Kernel and core
+### Core & SoC
 
 | Item | State | Notes |
 |---|---|---|
-| Boot | ✅ | GKI built-ins, 311 modules, all load |
-| UFS storage | ✅ | Needs `IOMMU_IO_PGTABLE_FAST`. Without fastmap, apps read stale zeros (SIGILL in odex, dex2oat crashes) |
-| arm-smmu | ✅ | `pgsize_bitmap` set on the domain, reserved regions restored (453892b). The TLB is flushed on every unmap (`iommu.strict=1`) until the deferred path is fixed |
-| Rust | ✅ | ashmem (Rust-only on 6.18) and the Rust Binder (`binder.impl=rust`) |
-| SELinux netlink | ✅ | The Android device trees carry the xperm rules. `redwood.nlmsg_legacy` stays as a fallback for older vendor policy |
-| Deep sleep | ✅ | s2idle reaches AOSS, CX and DDR sleep (`qcom_stats`) |
-| cpuidle | ✅ | TEO with the PSCI cluster domains |
-| `qcom_lpm` governor | ⛔ | Panics, so it isn't loaded. TEO replaces it |
-| Scheduler | ✅ | WALT removed: EAS, schedutil, fast PELT |
-| KernelSU | ✅ | The LKM loads (the GKI KMI is kept) |
-| Watchdog | ⬜ | `qcom_wdt_core` and `qcom_soc_wdt` left out |
-| CoreSight | ⛔ | `coresight-funnel` resets the SoC, so it's kept out |
-| `tz_log` | ⛔ | Probing it resets the phone (same on 6.12), so it isn't bundled |
+| Boot | ✅ | GKI 6.18.63 + 297 modules (`depmod` 0 unknown symbols) |
+| UFS storage & IOMMU | ✅ | `IOMMU_IO_PGTABLE_FAST`, SM7350 reserved IOVA regions |
+| Rust Binder & ashmem | ✅ | `CONFIG_RUST`, `binder.impl=rust` |
+| Remote processors | ✅ | ADSP, CDSP, MPSS, SLPI/sensors |
+| Deep sleep (`s2idle`) | 🟡 | Boots and runs; `elliptic_wake_source` / `ssusb` wakelocks under observation |
 
 ### Peripherals
 
 | Item | State | Notes |
 |---|---|---|
-| Display | ✅ | M20 panel, 1080x2400, up to 120 Hz |
-| GPU | ✅ | Adreno 642L, OpenGL ES and Vulkan (the UI renders with Vulkan) |
-| Touch | ✅ | Goodix Berlin-D (mainline driver) with double tap to wake |
-| Remote processors | ✅ | ADSP, CDSP, MPSS and WPSS all run |
-| Modem, mobile data | ✅ | Both SIMs. datarmnet needs `CONFIG_IPA3`, and IPA uses a level-triggered IRQ so the SoC can sleep |
-| Wi-Fi | ✅ | WCN6750, qcacld-3.0 |
-| Bluetooth | ✅ | |
-| Audio | ✅ | Media, calls on the earpiece and the speaker, Dolby |
-| Speaker protection | 🟡 | Both AW88261 amps play. The VI feedback path fails to start (AFE port 0x5, -131) |
-| Camera | ✅ | Photo, video and 120 fps slow motion |
-| Camera, 240 fps | 🟡 | In progress |
-| Video codecs | ✅ | msm-vidc sessions for the vendor Codec2 components |
-| Sensors | ✅ | 50 sensors |
-| Fingerprint | ✅ | |
-| Haptics | ✅ | AW8697 |
-| IR blaster | ✅ | `ir-spi` |
-| Charging | ✅ | |
-| Crypto, qseecom, smcinvoke | ✅ | Keymaster and Gatekeeper work |
-| NFC | 🟡 | `nxp-nci` loads. Untested: the test unit is an India model without an NFC chip |
+| Display | ✅ | K9 AMOLED 1080x2400 @ 90 Hz, DSC |
+| GPU | ✅ | Adreno 642 (KGSL, OpenGL ES / Vulkan) |
+| Touch | ✅ | FocalTech touch + gestures |
+| Audio & calls | ✅ | TFA98xx speaker amp, earpiece, mic, Elliptic ultrasound proximity |
+| Bluetooth & LDAC | ✅ | QCA6490 BT + SLIMbus offload; LDAC ABR fixed (`MAX_ABR_LEVELS=6`, 0 overflows with 2.4 GHz Wi-Fi active) |
+| Wi-Fi | ✅ | QCA6490 (`cnss2` + `qcacld-3.0`, `bd_k9gl.elf`) |
+| Mobile data | ✅ | Dual SIM, IPA + RMNET |
+| Camera & video | ✅ | Spectra camera + CVP/Synx + `msm_vidc` |
+| Fingerprint | ✅ | FPC1020 (`fpc1020_tee`) |
+| Charging (33W PPS) | ✅ | QBG fuel gauge + BQ2597x, `batterysecret` PD auth verified (`svid=2717`), `battery` thermal zone & `charge_control_limit` fixed |
+| Sensors, NFC, IR | ✅ | Sensors, `nxp_nci`, `ir_spi` |
 
-### Android
+## License
 
-| Item | State | Notes |
-|---|---|---|
-| PixelOS 17 | ✅ | Daily system, built from the prebuilt and `device_xiaomi_redwood` (`seventeen`) |
-| AOSPA | ✅ | Built from `device_xiaomi_redwood_clo` (`6.18`) |
-
-## Bugs fixed along the way
-
-| Symptom | Cause | Fix |
-|---|---|---|
-| Oops while arm-smmu registers | `of_iommu_get_resv_regions` used a NULL translation | Kernel 453892b |
-| WPSS fatal error after the mode request | WLAN IOVAs outside the firmware's window | Reserved regions back (453892b) |
-| SIGILL in odex, dex2oat crashes | UFS DMA without Qualcomm's fastmap | `IOMMU_IO_PGTABLE_FAST=y` |
-| zygote restart loop | No `/dev/ashmem` (Rust-only on 6.18) | `CONFIG_RUST`, ashmem, Rust Binder |
-| CFI panic | `qcom-pdc` probe type | Probe wrapper |
-| Oopses at `0xff000000` | The splash console kept drawing into freed splash memory | Stop and unmap when `msm_drm` loads |
-| Silent calls (voice PCM start -EPIPE) | The no-buffer vendor hook is gone in ACK 6.18 | Hook restored, registered in `lahaina.c` |
-| Sound cut out every 6 s | ACK moved the ASoC no-BE check to open, so the sound trigger HAL's Listen PCM failed and the audio HAL restarted | Reverted (6fd45bed80d8) |
-| Camera ICP init -110, black preview | HFI queues in cached memory | Uncached system heap in `cam_mem_mgr` |
-| Camera refcount crash | `cam_smmu` put a dma-buf twice | `get_dma_buf` |
-| No `rmnet_data` links (-ENOMEM) | datarmnet built against the `ipa.h` stubs | `CONFIG_IPA3` for datarmnet |
-| SoC never reached deep sleep | The CPU cluster domain never synced, and IPA kept the SoC awake | `qcom,lpm-cluster-dev`, `fw_devlink.sync_state=timeout`, level-triggered IPA IRQ |
-| USB dropped once on plug-in | UCSI connector changes handled in the RX worker | Kernel 82821c258222 |
-| Reset during module load | `coresight-funnel`, `tz_log_dlkm` | Kept out |
-| Panic | `qcom_lpm` governor | Kept out, TEO instead |
-
-## Next
-
-1. 240 fps slow motion
-2. Speaker VI feedback
-3. A proper arm-smmu deferred TLB invalidation, instead of a strict flush
-4. CoreSight, the watchdog and the `qcom_lpm` panic
-
-## Testing safely
-
-**Gatekeeper lives in the TEE, and both slots share it.** On an empty /data,
-gatekeeperd finds no `/data/misc/gatekeeper/.coldboot` and wipes every
-enrolled user once setup completes or a credential is set. The other slot
-then rejects the right PIN. Every test boot with a non-daily /data must
-create `.coldboot` or set `ro.gsid.image_running=1`, and must not finish
-setup or set a lock.
-
-The 6.12 notes this port started from are in [README-6.12.md](README-6.12.md)
-and [STATUS.md](STATUS.md).
-
-Ported and maintained by Suvojeet Sengupta.
+GPL-2.0.
