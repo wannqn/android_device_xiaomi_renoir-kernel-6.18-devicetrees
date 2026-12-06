@@ -162,7 +162,7 @@
 };
 
 &thermal_zones {
-	modem-lte-sub6-pa1 {
+	pa_therm0 {
 		thermal-sensors = <&qmi_sensor
 				(QMI_MODEM_INST_ID+QMI_PA)>;
 		trips {
@@ -174,7 +174,7 @@
 		};
 	};
 
-	modem-lte-sub6-pa2 {
+	pa_therm1 {
 		thermal-sensors = <&qmi_sensor
 				(QMI_MODEM_INST_ID+QMI_PA_1)>;
 		trips {
