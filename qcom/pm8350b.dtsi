@@ -278,6 +278,33 @@
 		};
 	};
 
+	vbat {
+		polling-delay-passive = <0>;
+		polling-delay = <0>;
+		thermal-governor = "step_wise";
+		thermal-sensors = <&pm8350b_bcl 2>;
+
+		trips {
+			vbat_lvl0: vbat-lvl0 {
+				temperature = <3000>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+
+			vbat_lvl1: vbat-lvl1 {
+				temperature = <2700>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+
+			vbat_lvl2: vbat-lvl2 {
+				temperature = <2600>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+		};
+	};
+
 	pm8350b-bcl-lvl0 {
 		polling-delay-passive = <500>;
 		thermal-governor = "step_wise";
