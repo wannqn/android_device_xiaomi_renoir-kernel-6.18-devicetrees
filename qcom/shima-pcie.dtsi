@@ -102,9 +102,9 @@
 		iommu-map = <0x0 &apps_smmu 0x2400 0x1>,
 			<0x100 &apps_smmu 0x2401 0x1>;
 
+		qcom,drv-name = "lpass";
 		qcom,boot-option = <0x1>;
 		qcom,aux-clk-freq = <20>;
-		qcom,l1ss-sleep-disable = <0x1>;
 		qcom,drv-l1ss-timeout-us = <10000>;
 		qcom,use-19p2mhz-aux-clk;
 		qcom,no-l0s-supported;
