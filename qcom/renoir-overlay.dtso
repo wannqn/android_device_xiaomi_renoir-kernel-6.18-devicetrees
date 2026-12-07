@@ -127,3 +127,54 @@
 		nvmem-names = "pon_log";
 	};
 };
+
+/* Disable unused QDSS/debug/ECM nodes that would otherwise defer forever */
+&pm8350b_amoled_ecm {
+	status = "disabled";
+};
+
+&spmi_debug_bus {
+	status = "disabled";
+};
+
+&replicator_qdss {
+	status = "disabled";
+};
+
+&replicator_swao {
+	status = "disabled";
+};
+
+/*
+ * Disable unbound legacy 5.4 PIL nodes so fw_devlink sync_state completes on
+ * mc_virt, aggre2_noc, and mmss_noc (unblocks DDR scaling & LPM deep sleep).
+ */
+&{/soc/pil_scm_pas} {
+	status = "disabled";
+};
+
+&{/soc/qcom,venus@aab0000} {
+	status = "disabled";
+};
+
+&{/soc/qcom,evass@abb0000} {
+	status = "disabled";
+};
+
+/* Disable unused pil_wlan_mem (overlaps pil_cdsp_mem; QCA6490 uses cnss_wlan_mem) */
+&pil_wlan_mem {
+	status = "disabled";
+};
+
+/* Disable non-existent/failing debug & unused TDM nodes */
+&{/soc/qcom,pmic_glink_log/qcom,spmi_glink_debug/spmi@1/qcom,smb1394-debug@b} {
+	status = "disabled";
+};
+
+&{/soc/qcom,pmic_glink_log/qcom,spmi_glink_debug/spmi@1/qcom,smb1394-debug@c} {
+	status = "disabled";
+};
+
+&tdm_hsif0_tx {
+	status = "disabled";
+};
