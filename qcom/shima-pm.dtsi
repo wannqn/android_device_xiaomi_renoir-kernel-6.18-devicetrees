@@ -167,19 +167,9 @@
 		};
 	};
 
-	rpmh-master-stats@b221200 {
-		compatible = "qcom,rpmh-master-stats-v1";
-		reg = <0xb221200 0x60>;
-	};
-
-	soc-sleep-stats@c3f0000 {
-		compatible = "qcom,rpmh-sleep-stats";
-		reg = <0xc3f0000 0x400>;
-	};
-
-	ddr-stats@c300000 {
-		compatible = "qcom,ddr-stats";
-		reg = <0xc300000 0x1000>, <0xc3f001c 0x4>;
-		reg-names = "phys_addr_base", "offset_addr";
+	sram@c3f0000 {
+		compatible = "qcom,rpmh-stats";
+		reg = <0x0c3f0000 0x400>;
+		ss-name = "modem", "adsp", "adsp_island", "cdsp";
 	};
 };

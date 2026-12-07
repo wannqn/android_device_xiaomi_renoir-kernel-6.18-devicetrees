@@ -277,6 +277,13 @@
 	fsa4480: fsa4480@42 {
 		compatible = "qcom,fsa4480-i2c";
 		reg = <0x42>;
+		mode-switch;
+
+		port {
+			fsa4480_usbss_mux: endpoint {
+				remote-endpoint = <&ucsi_audio_mux>;
+			};
+		};
 	};
 };
 

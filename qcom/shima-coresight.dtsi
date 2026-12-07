@@ -8,7 +8,7 @@
 
 		coresight-name = "coresight-replicator-qdss";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		in-ports {
@@ -43,7 +43,7 @@
 
 		coresight-name = "coresight-replicator-swao";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		in-ports {
@@ -110,7 +110,7 @@
 		coresight-ctis = <&cti0_swao &cti3_swao>;
 		cti-reset-trig-num = <0>;
 		cti-flush-trig-num = <1>;
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		in-ports {
@@ -159,7 +159,7 @@
 		cti-flush-trig-num = <3>;
 		coresight-csr = <&csr>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		interrupts = <GIC_SPI 270 IRQ_TYPE_EDGE_RISING>;
@@ -235,7 +235,7 @@
 
 		coresight-name = "coresight-funnel-swao";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		in-ports {
@@ -291,7 +291,7 @@
 				     <3 64>;
 		qcom,dsb-elem-size = <4 32>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -358,7 +358,7 @@
 
 		coresight-name = "coresight-tpdm-swao-prio-0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -380,7 +380,7 @@
 
 		coresight-name = "coresight-tpdm-swao-prio-1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -402,7 +402,7 @@
 
 		coresight-name = "coresight-tpdm-swao-prio-2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -424,7 +424,7 @@
 
 		coresight-name = "coresight-tpdm-swao-prio-3";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -445,7 +445,7 @@
 
 		coresight-name="coresight-tpdm-swao-1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -469,7 +469,7 @@
 
 		coresight-name = "coresight-funnel-merg";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -513,7 +513,7 @@
 
 		coresight-name = "coresight-stm";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -548,7 +548,7 @@
 		qcom,timestamp-support;
 		qcom,msr-support;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,blk-size = <1>;
@@ -563,7 +563,7 @@
 
 		coresight-name = "coresight-funnel-in0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -612,7 +612,7 @@
 
 		coresight-name = "coresight-funnel-in1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -670,7 +670,7 @@
 
 		coresight-name = "coresight-funnel-modem";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -736,7 +736,7 @@
 
 		coresight-name = "coresight-funnel-modem-q6";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -772,7 +772,7 @@
 
 		coresight-name = "coresight-funnel-modem-q6_dup";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 		qcom,duplicate-funnel;
 
@@ -851,7 +851,7 @@
 		qcom,dsb-elem-size = <0 32>;
 		qcom,cmb-elem-size = <0 64>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -892,7 +892,7 @@
 
 		coresight-name="coresight-tpdm-modem-0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -915,7 +915,7 @@
 		coresight-name="coresight-tpdm-modem-1";
 
 		status = "disabled";
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -937,7 +937,7 @@
 
 		coresight-name = "coresight-funnel-qatb";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1016,7 +1016,7 @@
 				     <29 32>,
 				     <31 64>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1211,7 +1211,7 @@
 		status = "disabled";
 		coresight-name = "coresight-tpdm-sdcc-4";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1233,7 +1233,7 @@
 
 		qcom,hw-enable-check;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1254,7 +1254,7 @@
 		status = "disabled";
 		coresight-name = "coresight-tpdm-vsense";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1275,7 +1275,7 @@
 
 		coresight-name = "coresight-tpdm-prng";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1295,7 +1295,7 @@
 
 		coresight-name = "coresight-tpdm-pimem";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1316,7 +1316,7 @@
 
 		coresight-name = "coresight-funnel-lpass";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1349,7 +1349,7 @@
 
 		coresight-name = "coresight-tpdm-lpass";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -1374,7 +1374,7 @@
 		status = "disabled";
 		coresight-name = "coresight-tpdm-sdcc-1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1397,7 +1397,7 @@
 		status = "disabled";
 		coresight-name = "coresight-tpdm-sdcc-2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1422,7 +1422,7 @@
 		qcom,cmb-elem-size = <16 32>,
 				     <17 32>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1463,7 +1463,7 @@
 
 		coresight-name = "coresight-funnel-dl-south";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1499,7 +1499,7 @@
 		qcom,tpda-atid = <75>;
 		qcom,dsb-elem-size = <0 32>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1533,7 +1533,7 @@
 
 		coresight-name = "coresight-tpdm-dl-south";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1555,7 +1555,7 @@
 
 		coresight-name = "coresight-funnel-dlct-2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1589,7 +1589,7 @@
 
 		coresight-name = "coresight-funnel-dl-center";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1764,7 +1764,7 @@
 
 		coresight-name = "coresight-tpdm-dlct";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1785,7 +1785,7 @@
 
 		coresight-name = "coresight-tpdm-ipcc";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1806,7 +1806,7 @@
 
 		coresight-name = "coresight-tpdm-gcc";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1826,7 +1826,7 @@
 
 		coresight-name = "coresight-tpdm-qm";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1846,7 +1846,7 @@
 
 		coresight-name = "coresight-tpdm-spdm";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1872,7 +1872,7 @@
 				     <1 32>,
 				     <2 64>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1929,7 +1929,7 @@
 
 		coresight-name = "coresight-tpdm-llm-silver";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1950,7 +1950,7 @@
 
 		coresight-name = "coresight-tpdm-llm-gold";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1971,7 +1971,7 @@
 
 		coresight-name = "coresight-tpdm-actpm";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -1992,7 +1992,7 @@
 
 		coresight-name = "coresight-tpdm-apss";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2014,7 +2014,7 @@
 
 		coresight-name = "coresight-funnel-dl-mm";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2064,7 +2064,7 @@
 
 		coresight-name = "coresight-funnel-video";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2098,7 +2098,7 @@
 
 		coresight-name = "coresight-tpdm-video";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2119,7 +2119,7 @@
 
 		coresight-name = "coresight-tpdm-mdss";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2140,7 +2140,7 @@
 
 		coresight-name = "coresight-tpdm-mm";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -2165,7 +2165,7 @@
 
 		coresight-name = "coresight-funnel-turing_dup";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 		qcom,duplicate-funnel;
 
@@ -2200,7 +2200,7 @@
 
 		coresight-name = "coresight-funnel-turing";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2270,7 +2270,7 @@
 
 		coresight-name = "coresight-tpdm-turing";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -2310,7 +2310,7 @@
 
 		coresight-name = "coresight-funnel-ddr-0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2360,7 +2360,7 @@
 
 		coresight-name = "coresight-funnel-ddr-ch01";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2393,7 +2393,7 @@
 
 		coresight-name = "coresight-tpdm-ddr-ch01";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -2417,7 +2417,7 @@
 		coresight-name = "coresight-tpdm-ddr";
 
 		status = "disabled";
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -2441,7 +2441,7 @@
 		coresight-name = "coresight-tpdm-shrm";
 
 		status = "disabled";
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,msr-fix-req;
@@ -2465,7 +2465,7 @@
 
 		coresight-name = "coresight-funnel-dlct-1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2506,7 +2506,7 @@
 
 		coresight-name = "coresight-tpdm-rdpm";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2527,7 +2527,7 @@
 
 		coresight-name = "coresight-tpdm-rdpm-mx";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2581,7 +2581,7 @@
 
 		coresight-name = "coresight-funnel-apss-merg";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2625,7 +2625,7 @@
 		qcom,tupwr-disable;
 		coresight-name = "coresight-etm0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2648,7 +2648,7 @@
 		qcom,tupwr-disable;
 		coresight-name = "coresight-etm1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2671,7 +2671,7 @@
 		qcom,tupwr-disable;
 		coresight-name = "coresight-etm2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2694,7 +2694,7 @@
 		qcom,tupwr-disable;
 		coresight-name = "coresight-etm3";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2717,7 +2717,7 @@
 		qcom,tupwr-disable;
 		coresight-name = "coresight-etm4";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2740,7 +2740,7 @@
 		qcom,tupwr-disable;
 		coresight-name = "coresight-etm5";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2763,7 +2763,7 @@
 		qcom,tupwr-disable;
 		coresight-name = "coresight-etm6";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2786,7 +2786,7 @@
 		qcom,tupwr-disable;
 		coresight-name = "coresight-etm7";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2808,7 +2808,7 @@
 
 		coresight-name = "coresight-funnel-apss";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		out-ports {
@@ -2894,7 +2894,7 @@
 
 		coresight-name = "coresight-hwevent";
 		coresight-csr = <&csr>;
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -2910,7 +2910,7 @@
 
 		coresight-name = "coresight-tgu-ipcb";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -2922,7 +2922,7 @@
 
 		coresight-name = "coresight-cti-apss_cti0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -2934,7 +2934,7 @@
 
 		coresight-name = "coresight-cti-apss_cti1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -2946,7 +2946,7 @@
 
 		coresight-name = "coresight-cti-apss_cti2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -2958,7 +2958,7 @@
 
 		coresight-name = "coresight-cti-ddr_dl_0_cti_0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -2970,7 +2970,7 @@
 
 		coresight-name = "coresight-cti-ddr_dl_0_cti_1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -2982,7 +2982,7 @@
 
 		coresight-name = "coresight-cti-ddr_dl_0_cti_2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -2994,7 +2994,7 @@
 
 		coresight-name = "coresight-cti-ddr_dl_1_cti_0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3006,7 +3006,7 @@
 
 		coresight-name = "coresight-cti-ddr_dl_1_cti_1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3018,7 +3018,7 @@
 
 		coresight-name = "coresight-cti-ddr_dl_1_cti_2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3030,7 +3030,7 @@
 
 		coresight-name = "coresight-cti-ddr_ch01_dl_cti_0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3042,7 +3042,7 @@
 
 		coresight-name = "coresight-cti-dlmm_cti0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3054,7 +3054,7 @@
 
 		coresight-name = "coresight-cti-dlmm_cti1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3066,7 +3066,7 @@
 
 		coresight-name = "coresight-cti-dlct_cti0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3078,7 +3078,7 @@
 
 		coresight-name = "coresight-cti-dlct_cti1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3090,7 +3090,7 @@
 
 		coresight-name = "coresight-cti-dlct_cti2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3102,7 +3102,7 @@
 
 		coresight-name = "coresight-cti0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3115,7 +3115,7 @@
 
 		coresight-name = "coresight-cti1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3128,7 +3128,7 @@
 
 		coresight-name = "coresight-cti2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 		qcom,cti-gpio-trigout = <0>;
@@ -3144,7 +3144,7 @@
 
 		coresight-name = "coresight-cti3";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3157,7 +3157,7 @@
 
 		coresight-name = "coresight-cti4";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3170,7 +3170,7 @@
 
 		coresight-name = "coresight-cti5";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3183,7 +3183,7 @@
 
 		coresight-name = "coresight-cti6";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3196,7 +3196,7 @@
 
 		coresight-name = "coresight-cti7";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3209,7 +3209,7 @@
 
 		coresight-name = "coresight-cti8";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3222,7 +3222,7 @@
 
 		coresight-name = "coresight-cti9";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3235,7 +3235,7 @@
 
 		coresight-name = "coresight-cti10";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3248,7 +3248,7 @@
 
 		coresight-name = "coresight-cti11";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3261,7 +3261,7 @@
 
 		coresight-name = "coresight-cti12";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3274,7 +3274,7 @@
 
 		coresight-name = "coresight-cti13";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3287,7 +3287,7 @@
 
 		coresight-name = "coresight-cti14";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3300,7 +3300,7 @@
 
 		coresight-name = "coresight-cti15";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3314,7 +3314,7 @@
 		coresight-name = "coresight-cti-cpu0";
 		cpu = <&CPU0>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
 	};
@@ -3328,7 +3328,7 @@
 		coresight-name = "coresight-cti-cpu1";
 		cpu = <&CPU1>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3341,7 +3341,7 @@
 		coresight-name = "coresight-cti-cpu2";
 		cpu = <&CPU2>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3354,7 +3354,7 @@
 		coresight-name = "coresight-cti-cpu3";
 		cpu = <&CPU3>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3367,7 +3367,7 @@
 		coresight-name = "coresight-cti-cpu4";
 		cpu = <&CPU4>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3380,7 +3380,7 @@
 		coresight-name = "coresight-cti-cpu5";
 		cpu = <&CPU5>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3393,7 +3393,7 @@
 		coresight-name = "coresight-cti-cpu6";
 		cpu = <&CPU6>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3406,7 +3406,7 @@
 		coresight-name = "coresight-cti-cpu7";
 		cpu = <&CPU7>;
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3418,7 +3418,7 @@
 
 		coresight-name = "coresight-cti-iris_dl_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3430,7 +3430,7 @@
 
 		coresight-name = "coresight-cti-lpass_dl_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3442,7 +3442,7 @@
 
 		coresight-name = "coresight-cti-mdss_dl_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3455,7 +3455,7 @@
 		coresight-name = "coresight-cti-sierra_a6_cti";
 		status = "disabled";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3467,7 +3467,7 @@
 
 		coresight-name = "coresight-cti-swao_cti0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3479,7 +3479,7 @@
 
 		coresight-name = "coresight-cti-swao_cti1";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3491,7 +3491,7 @@
 
 		coresight-name = "coresight-cti-swao_cti2";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3503,7 +3503,7 @@
 
 		coresight-name = "coresight-cti-swao_cti3";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3515,7 +3515,7 @@
 
 		coresight-name = "coresight-cti-turing_dl_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3527,7 +3527,7 @@
 
 		coresight-name = "coresight-cti-turing_q6_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3540,7 +3540,7 @@
 		status = "disabled";
 		coresight-name = "coresight-cti-gpu_isdb_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3553,7 +3553,7 @@
 		status = "disabled";
 		coresight-name = "coresight-cti_lpass_lpi_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3566,7 +3566,7 @@
 		status = "disabled";
 		coresight-name = "coresight-cti-lpass_q6_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3579,7 +3579,7 @@
 		status = "disabled";
 		coresight-name = "coresight-cti_mss_q6_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3592,7 +3592,7 @@
 		status = "disabled";
 		coresight-name = "coresight-cti-mss_vq6_cti";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
@@ -3604,7 +3604,7 @@
 
 		coresight-name = "coresight-cti-apss_dl_cti0";
 
-		clocks = <&aopcc QDSS_CLK>;
+		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 	};
 
