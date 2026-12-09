@@ -180,3 +180,22 @@
 &tdm_hsif0_tx {
 	status = "disabled";
 };
+
+/*
+ * Disable unbound DP display, debugcc, and FM radio nodes so fw_devlink
+ * sync_state() completes on gcc-shima, dispcc-shima, rpmh-regulator-mxlvl,
+ * ldoc11, smpb10, and rpmhcc (unblocks CXSD and AOSD deep sleep).
+ */
+&sde_dp {
+	status = "disabled";
+};
+
+&debugcc {
+	status = "disabled";
+};
+
+&qupv3_se5_i2c {
+	nq@64 {
+		status = "disabled";
+	};
+};

@@ -33,7 +33,7 @@
 	#size-cells = <2>;
 
 	chosen: chosen {
-		bootargs = "loglevel=6 log_buf_len=2M rcupdate.rcu_expedited=1 printk.console_no_auto_verbose=1 rcu_nocbs=0-7 kpti=0 cpufreq.default_governor=schedutil pcie_ports=compat fw_devlink.strict=1 android_arch_task_struct_size=512 arm64.nosme sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc swiotlb=0 loop.max_part=7 irqaffinity=0-1 kasan=off cgroup_disable=pressure ftrace_dump_on_oops panic=5 reboot=warm,panic_warm mem_sleep_s2idle_only restrict_cma_redirect=false slub_debug=-";
+		bootargs = "loglevel=6 log_buf_len=2M rcupdate.rcu_expedited=1 printk.console_no_auto_verbose=1 rcu_nocbs=0-7 kpti=0 fw_devlink.strict=1 arm64.nosme sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc irqaffinity=0-1 kasan=off ftrace_dump_on_oops mem_sleep_default=s2idle restrict_cma_redirect=false slub_debug=-";
 	};
 
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
@@ -1257,6 +1257,7 @@
 			      IRQ_TYPE_EDGE_RISING>;
 		mboxes = <&ipcc_mproc IPCC_CLIENT_LPASS
 			  IPCC_MPROC_SIGNAL_SMP2P>;
+		wakeup-source;
 		qcom,local-pid = <0>;
 		qcom,remote-pid = <2>;
 
@@ -1309,6 +1310,7 @@
 		interrupts = <IPCC_CLIENT_CDSP IPCC_MPROC_SIGNAL_SMP2P
 			      IRQ_TYPE_EDGE_RISING>;
 		mboxes = <&ipcc_mproc IPCC_CLIENT_CDSP IPCC_MPROC_SIGNAL_SMP2P>;
+		wakeup-source;
 		qcom,local-pid = <0>;
 		qcom,remote-pid = <5>;
 
@@ -1342,6 +1344,7 @@
 		interrupts = <IPCC_CLIENT_MPSS IPCC_MPROC_SIGNAL_SMP2P
 			      IRQ_TYPE_EDGE_RISING>;
 		mboxes = <&ipcc_mproc IPCC_CLIENT_MPSS IPCC_MPROC_SIGNAL_SMP2P>;
+		wakeup-source;
 		qcom,local-pid = <0>;
 		qcom,remote-pid = <1>;
 
@@ -2723,8 +2726,8 @@
 
 	tsens0: tsens@c263000 {
 		compatible = "qcom,tsens-v2";
-		reg = <0x0C263000 0x1ff>,
-		      <0x0C222000 0x8>;
+		reg = <0x0C263000 0x1000>,
+		      <0x0C222000 0x1000>;
 		#qcom,sensors = <15>;
 		interrupts-extended = <&pdc 26 IRQ_TYPE_LEVEL_HIGH>,
 				      <&pdc 28 IRQ_TYPE_LEVEL_HIGH>;
@@ -2734,8 +2737,8 @@
 
 	tsens1: tsens@c265000 {
 		compatible = "qcom,tsens-v2";
-		reg = <0x0C265000 0x1ff>,
-		      <0x0C223000 0x8>;
+		reg = <0x0C265000 0x1000>,
+		      <0x0C223000 0x1000>;
 		#qcom,sensors = <14>;
 		interrupts-extended = <&pdc 27 IRQ_TYPE_LEVEL_HIGH>,
 				      <&pdc 29 IRQ_TYPE_LEVEL_HIGH>;
