@@ -409,10 +409,10 @@
 			pinctrl-names = "default", "active", "sleep", "shutdown";
 			pinctrl-0 = <&qupv3_se15_default_cts>,
 				<&qupv3_se15_default_rtsrx>, <&qupv3_se15_default_tx>;
-			pinctrl-1 = <&qupv3_se15_ctsrx>, <&qupv3_se15_rts>,
-							<&qupv3_se15_tx>;
-			pinctrl-2 = <&qupv3_se15_ctsrx>, <&qupv3_se15_rts>,
-							<&qupv3_se15_tx>;
+			pinctrl-1 = <&qupv3_se15_cts>, <&qupv3_se15_rts>,
+				<&qupv3_se15_tx>, <&qupv3_se15_rx_active>;
+			pinctrl-2 = <&qupv3_se15_cts>, <&qupv3_se15_rts>,
+				<&qupv3_se15_tx>, <&qupv3_se15_rx_wake>;
 			pinctrl-3 = <&qupv3_se15_default_cts>,
 				<&qupv3_se15_default_rtsrx>, <&qupv3_se15_default_tx>;
 			qcom,wakeup-byte = <0xFD>;

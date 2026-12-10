@@ -554,14 +554,14 @@
 				};
 			};
 
-			qupv3_se15_ctsrx: qupv3_se15_ctsrx {
+			qupv3_se15_cts: qupv3_se15_cts {
 				mux {
-					pins = "gpio68", "gpio71";
+					pins = "gpio68";
 					function = "qup15";
 				};
 
 				config {
-					pins = "gpio68", "gpio71";
+					pins = "gpio68";
 					drive-strength = <2>;
 					bias-disable;
 				};
@@ -590,6 +590,32 @@
 					pins = "gpio70";
 					drive-strength = <2>;
 					bias-pull-up;
+				};
+			};
+
+			qupv3_se15_rx_active: qupv3_se15_rx_active {
+				mux {
+					pins = "gpio71";
+					function = "qup15";
+				};
+
+				config {
+					pins = "gpio71";
+					drive-strength = <2>;
+					bias-disable;
+				};
+			};
+
+			qupv3_se15_rx_wake: qupv3_se15_rx_wake {
+				mux {
+					pins = "gpio71";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio71";
+					drive-strength = <2>;
+					bias-disable;
 				};
 			};
 		};
