@@ -504,6 +504,7 @@
 		CPU_PD7: cpu-pd7 { #power-domain-cells = <0>; power-domains = <&CLUSTER_PD>; };
 		CLUSTER_PD: cluster-pd {
 			#power-domain-cells = <0>;
+			domain-idle-states = <&CLUSTER_OFF &LLCC_OFF>;
 		};
 	};
 
