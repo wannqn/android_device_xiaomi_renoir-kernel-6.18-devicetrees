@@ -36,23 +36,23 @@ Legend: ✅ works · 🟡 partly working / needs longer testing · ⛔ disabled
 
 | Item | State | Notes |
 |---|---|---|
-| Boot | ✅ | GKI 6.18.63 + 297 modules (`depmod` 0 unknown symbols) |
+| Boot | ✅ | GKI 6.18 (`depmod` 0 unknown symbols) |
 | UFS storage & IOMMU | ✅ | `IOMMU_IO_PGTABLE_FAST`, SM7350 reserved IOVA regions |
 | Rust Binder & ashmem | ✅ | `CONFIG_RUST`, `binder.impl=rust` |
 | Remote processors | ✅ | ADSP, CDSP, MPSS, SLPI/sensors |
-| Deep sleep (`s2idle`) | 🟡 | Boots and runs; `elliptic_wake_source` / `ssusb` wakelocks under observation |
+| Deep sleep (`s2idle`) | ✅ | Full `s2idle` with `AOSD`, `CXSD`, DDR LPM, and `qcom_lpm` cluster LPM |
 
 ### Peripherals
 
 | Item | State | Notes |
 |---|---|---|
-| Display | ✅ | K9 AMOLED 1080x2400 @ 90 Hz, DSC |
+| Display | ✅ | K9 AMOLED 1080x2400 @ 90 Hz, DSC, AOD/doze |
 | GPU | ✅ | Adreno 642 (KGSL, OpenGL ES / Vulkan) |
 | Touch | ✅ | FocalTech touch + gestures |
 | Audio & calls | ✅ | TFA98xx speaker amp, earpiece, mic, Elliptic ultrasound proximity |
-| Bluetooth & LDAC | ✅ | QCA6490 BT + SLIMbus offload; LDAC ABR fixed (`MAX_ABR_LEVELS=6`, 0 overflows with 2.4 GHz Wi-Fi active) |
+| Bluetooth & LDAC | ✅ | QCA6490 BT + SLIMbus offload, UART `hs_uart_wakeup` (`gpio71`); LDAC ABR fixed (`MAX_ABR_LEVELS=6`, 0 overflows with 2.4 GHz Wi-Fi active) |
 | Wi-Fi | ✅ | QCA6490 (`cnss2` + `qcacld-3.0`, `bd_k9gl.elf`) |
-| Mobile data | ✅ | Dual SIM, IPA + RMNET |
+| Mobile data | ✅ | Dual SIM, IPA + RMNET (`offload` / `SHS`) |
 | Camera & video | ✅ | Spectra camera + CVP/Synx + `msm_vidc` |
 | Fingerprint | ✅ | FPC1020 (`fpc1020_tee`) |
 | Charging (33W PPS) | ✅ | QBG fuel gauge + BQ2597x, `batterysecret` PD auth verified (`svid=2717`), `battery` thermal zone & `charge_control_limit` fixed |
